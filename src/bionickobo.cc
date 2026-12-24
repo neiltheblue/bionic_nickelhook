@@ -11,6 +11,8 @@
 #include <cstring>
 #include <fcntl.h>
 #include <mutex>
+#include <ctime>
+#include <unordered_set>
 #include <string>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -107,18 +109,30 @@ static bool endsWithIgnoreCase(const char *str, const char *suffix) {
     return true;
 }
 
+static std::unordered_set<std::string> verifiedBooks;
+
 static bool isBionicDisabled() {
-    struct stat st;
-    return stat("/mnt/onboard/.adds/bionickobo/disabled", &st) == 0;
+    static time_t lastCheck = 0;
+    static bool cachedDisabled = false;
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    if (ts.tv_sec - lastCheck >= 3) {
+        lastCheck = ts.tv_sec;
+        struct stat st;
+        cachedDisabled = (stat("/mnt/onboard/.adds/bionickobo/disabled", &st) == 0);
+    }
+    return cachedDisabled;
 }
 
 static bool isTargetEpub(const char *path) {
-    if (!path || isBionicDisabled()) return false;
-    if (std::strncmp(path, "/tmp/", 5) == 0) return false;
+    if (!path) return false;
+    // Fast suffix check first: immediately ignore 99.9% of non-EPUB file opens
+    if (!endsWithIgnoreCase(path, ".epub")) return false;
+    if (std::strncmp(path, "/mnt/onboard/", 13) != 0) return false;
     if (std::strncmp(path, "/mnt/onboard/.adds/", 19) == 0) return false;
     if (std::strstr(path, "BIONIC_TEST") != nullptr) return false;
-    if (std::strncmp(path, "/mnt/onboard/", 13) != 0) return false;
-    return endsWithIgnoreCase(path, ".epub");
+    if (isBionicDisabled()) return false;
+    return true;
 }
 
 static bool isHtmlEntry(const char *name) {
@@ -298,6 +312,12 @@ static void ensureBionicInPlace(const char *origPath) {
     }
 
     std::lock_guard<std::mutex> lock(cacheMutex);
+    struct stat origSt;
+    if (stat(origPath, &origSt) != 0) return;
+    std::string cacheKey = std::string(origPath) + ":" + std::to_string(origSt.st_mtime) + ":" + std::to_string(origSt.st_size);
+    if (verifiedBooks.find(cacheKey) != verifiedBooks.end()) {
+        return;
+    }
 
     int zipErr = 0;
     struct zip *za = fn_zip_open(origPath, ZIP_RDONLY, &zipErr);
@@ -311,6 +331,7 @@ static void ensureBionicInPlace(const char *origPath) {
         if (fn_zip_stat_index(za, static_cast<uint64_t>(i), 0, &sb) == 0 && sb.name &&
             std::strcmp(sb.name, "META-INF/bionickobo.done") == 0) {
             fn_zip_close(za);
+            verifiedBooks.insert(cacheKey);
             return;
         }
     }
@@ -483,10 +504,14 @@ static void ensureBionicInPlace(const char *origPath) {
 
 extern "C" bool hook_qfile_open(QFile *self, QIODeviceBase::OpenMode mode) {
     if (self && (mode & QIODeviceBase::ReadOnly) && !(mode & QIODeviceBase::WriteOnly)) {
-        QByteArray utf8 = self->fileName().toUtf8();
-        const char *path = utf8.constData();
-        if (isTargetEpub(path)) {
-            ensureBionicInPlace(path);
+        QString fn = self->fileName();
+        if (fn.endsWith(QStringLiteral(".epub"), Qt::CaseInsensitive) &&
+            fn.startsWith(QStringLiteral("/mnt/onboard/"))) {
+            QByteArray utf8 = fn.toUtf8();
+            const char *path = utf8.constData();
+            if (isTargetEpub(path)) {
+                ensureBionicInPlace(path);
+            }
         }
     }
     return orig_qfile_open ? orig_qfile_open(self, mode) : false;
