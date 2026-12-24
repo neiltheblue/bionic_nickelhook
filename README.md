@@ -16,6 +16,13 @@ A lightweight NickelHook mod for Kobo eReaders (tested on Kobo Libra Colour, fir
 
 ## Quick Install (Pre-built Release)
 
+Connect your Kobo via USB, tap **Connect**, and run:
+```bash
+curl -fsSL https://githubusercontent.com | bash
+```
+
+Or install manually:
+
 1. Download `Kobo.tgz` from the [Releases](https://github.com) page.
 2. Copy `Kobo.tgz` into `.kobo/` on your Kobo via USB, safely eject, and let it reboot.
 
