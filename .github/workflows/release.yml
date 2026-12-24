@@ -1,0 +1,31 @@
+name: Build and Release Kobo.tgz
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/nicoverbruggen/kobuild:nickel-qt6
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build Kobo.tgz
+        run: make clean all kobo
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            Kobo.tgz
+            nickelmenu/toggle.sh
+          generate_release_notes: true
