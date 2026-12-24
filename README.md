@@ -18,7 +18,7 @@ A lightweight NickelHook mod for Kobo eReaders (tested on Kobo Libra Colour, fir
 
 Connect your Kobo via USB, tap **Connect**, and run:
 ```bash
-curl -fsSL https://githubusercontent.com | bash
+curl -fsSL https://githubusercontent.com/neiltheblue/bionic_nickelhook/master/install.sh | bash
 ```
 
 Or install manually:
@@ -29,7 +29,7 @@ Or install manually:
 ## Build & Deploy
 
 1. Clone this repository with submodules:
-   git clone --recursive https://github.com<YOUR-USERNAME>/bionic_nickelhook.git
+   git clone --recursive https://github.com/neiltheblue/bionic_nickelhook.git
    cd bionic_nickelhook
 2. Run the deploy script, then connect your Kobo via USB and tap **Connect**:
    ./deploy.sh

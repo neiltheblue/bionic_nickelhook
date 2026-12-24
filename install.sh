@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO="neiltheblue/bionic_nickelhook"
 MOUNT_POINT="/media/${USER}/KOBOeReader"
-RELEASE_URL="https://github.com{REPO}/releases/latest/download"
+RELEASE_URL="https://github.com/${REPO}/releases/latest/download"
 
 echo "==> Checking for connected Kobo at ${MOUNT_POINT}..."
 if [ ! -d "${MOUNT_POINT}/.kobo" ]; then
