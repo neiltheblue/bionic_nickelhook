@@ -20,7 +20,7 @@ jobs:
           submodules: recursive
 
       - name: Build Kobo.tgz
-        run: make clean all kobo
+        run: make NICKELTC=/tc/arm-kobo-linux-gnueabihf clean all kobo
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
