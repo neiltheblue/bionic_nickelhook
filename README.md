@@ -1,4 +1,4 @@
-# BionicKobo
+# bionic_nickelhook
 
 A lightweight NickelHook mod for Kobo eReaders (tested on Kobo Libra Colour, firmware 6.1 / Qt 6) that automatically applies Bionic Reading typography (`<span style="font-weight:bold">` word-prefix emphasis) to sideloaded and Google Drive `.epub` books.
 
@@ -17,8 +17,8 @@ A lightweight NickelHook mod for Kobo eReaders (tested on Kobo Libra Colour, fir
 ## Build & Deploy
 
 1. Clone this repository with submodules:
-   git clone --recursive <your-repo-url>
-   cd BionicKobo
+   git clone --recursive https://github.com<YOUR-USERNAME>/bionic_nickelhook.git
+   cd bionic_nickelhook
 2. Run the deploy script, then connect your Kobo via USB and tap **Connect**:
    ./deploy.sh
    The script compiles `libbionickobo.so` inside Docker, packages `Kobo.tgz`, copies it to `/media/$USER/KOBOeReader/.kobo/Kobo.tgz`, and safely unmounts the device. Unplug your Kobo to apply the update.
