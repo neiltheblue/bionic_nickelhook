@@ -20,9 +20,7 @@ jobs:
           submodules: recursive
 
       - name: Build Kobo.tgz
-        run: |
-          export PATH="/tc/bin:/tc/arm-kobo-linux-gnueabihf/bin:$PATH"
-          make clean all kobo
+        run: make CROSS_COMPILE=arm-kobo-linux-gnueabihf- PKG_CONFIG=arm-kobo-linux-gnueabihf-pkg-config NH_QT_MAJOR=6 clean all kobo
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
