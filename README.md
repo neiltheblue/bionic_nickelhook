@@ -14,6 +14,11 @@ A lightweight NickelHook mod for Kobo eReaders (tested on Kobo Libra Colour, fir
 - A Kobo eReader running firmware 6.x (Qt 6) with NickelMenu installed
 - Docker on your Linux build machine (uses `ghcr.io/nicoverbruggen/kobuild:nickel-qt6`)
 
+## Quick Install (Pre-built Release)
+
+1. Download `Kobo.tgz` from the [Releases](https://github.com) page.
+2. Copy `Kobo.tgz` into `.kobo/` on your Kobo via USB, safely eject, and let it reboot.
+
 ## Build & Deploy
 
 1. Clone this repository with submodules:
