@@ -14,6 +14,19 @@ A lightweight NickelHook mod for Kobo eReaders (tested on Kobo Libra Colour, fir
 - A Kobo eReader running firmware 6.x (Qt 6) with NickelMenu installed
 - Docker on your Linux build machine (uses `ghcr.io/nicoverbruggen/kobuild:nickel-qt6`)
 
+## Supported Devices
+
+Compatible with all Kobo eReaders running firmware 5.x or 6.x (Qt 6):
+- Kobo Libra Colour (tested)
+- Kobo Clara Colour
+- Kobo Clara BW
+- Kobo Elipsa 2E
+- Kobo Sage
+- Kobo Libra 2
+- Kobo Clara 2E
+
+*(Older firmware 4.x / Qt 5 devices such as the Kobo Clara HD, Libra H2O, Forma, and Aura series are not supported by the Qt 6 build.)*
+
 ## Quick Install (Pre-built Release)
 
 Connect your Kobo via USB, tap **Connect**, and run:
